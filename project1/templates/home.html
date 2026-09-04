@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase | Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f7f8fc;
+            color: #222;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+
+        .cart-btn {
+            background: #4f46e5;
+            color: white !important;
+            padding: 10px 17px;
+            border-radius: 8px;
+        }
+
+        .cart-btn:hover {
+            background: #4338ca;
+        }
+
+        /* Hero */
+
+        .hero {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 65px 70px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #ddd6fe;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background: white;
+            color: #4f46e5;
+            padding: 14px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .shop-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-icon {
+            font-size: 150px;
+            opacity: 0.18;
+        }
+
+        /* Welcome */
+
+        .welcome {
+            max-width: 1200px;
+            margin: 0 auto 35px;
+        }
+
+        .welcome h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #777;
+        }
+
+        /* Features */
+
+        .features {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .feature-card p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                padding: 0 25px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a:not(.cart-btn) {
+                display: none;
+            }
+
+            .hero {
+                margin: 25px;
+                padding: 45px 30px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-icon {
+                display: none;
+            }
+
+            .welcome {
+                margin: 30px 25px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                margin: 0 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ShopEase
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'customer_product_list' %}">
+                Products
+            </a>
+
+            <a href="{% url 'my_orders' %}">
+                My Orders
+            </a>
+
+            <a href="{% url 'view_cart' %}" class="cart-btn">
+                🛒 Cart
+            </a>
+            <a href="{% url 'logout' %}">Logout</a>
+            
+
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Shop Smarter.<br>
+                <span>Live Better.</span>
+            </h1>
+
+            <p>
+                Discover products you love, add them to your cart,
+                and enjoy a simple and convenient shopping experience
+                with ShopEase.
+            </p>
+
+            <a href="{% url 'customer_product_list' %}" class="shop-btn">
+                Explore Products →
+            </a>
+
+        </div>
+
+        <div class="hero-icon">
+            🛍️
+        </div>
+
+    </section>
+
+
+    <!-- Welcome -->
+
+    <section class="welcome">
+
+        <h2>
+            Welcome, {{ user.name }} 👋
+        </h2>
+
+        <p>
+            We're happy to have you here. Start exploring our products.
+        </p>
+
+    </section>
+
+
+    <!-- Features -->
+
+    <section class="features">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🛍️
+            </div>
+
+            <h3>
+                Wide Selection
+            </h3>
+
+            <p>
+                Browse through a variety of products
+                available in different categories.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🛒
+            </div>
+
+            <h3>
+                Easy Shopping
+            </h3>
+
+            <p>
+                Add your favorite products to the cart
+                and manage your purchases easily.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                📦
+            </div>
+
+            <h3>
+                Track Orders
+            </h3>
+
+            <p>
+                View your previous orders and keep track
+                of your order status.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 ShopEase. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
+

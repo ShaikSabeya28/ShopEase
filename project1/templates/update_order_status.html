@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Update Order Status | ShopEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f8fc;
+            color: #1f2937;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .badge {
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Main */
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        /* Order information */
+        .order-info {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .value {
+            font-weight: bold;
+            color: #111827;
+        }
+
+        /* Form */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        select:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button,
+        .cancel-btn {
+            flex: 1;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        button {
+            border: none;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .cancel-btn {
+            border: 1px solid #d1d5db;
+            color: #374151;
+            background: white;
+        }
+
+        .cancel-btn:hover {
+            background: #f3f4f6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: #6b7280;
+            padding: 30px;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                margin: 30px auto;
+            }
+
+            .card {
+                padding: 25px 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">ShopEase</div>
+        <div class="badge">ADMIN PANEL</div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Update Order Status</h1>
+
+            <p class="subtitle">
+                Change the current status of this customer order.
+            </p>
+
+            <!-- Order Information -->
+            <div class="order-info">
+
+                <div class="info-row">
+                    <span class="label">Order ID</span>
+                    <span class="value">#{{ order.id }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Customer</span>
+                    <span class="value">{{ order.user.name }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Total Amount</span>
+                    <span class="value">₹{{ order.total_amount }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Current Status</span>
+                    <span class="value">{{ order.status }}</span>
+                </div>
+
+            </div>
+
+            <!-- Update Form -->
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <label for="status">
+                    Select New Status
+                </label>
+
+                <select name="status" id="status" required>
+
+                    <option value="Pending"
+                        {% if order.status == "Pending" %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                    <option value="Shipped"
+                        {% if order.status == "Shipped" %}selected{% endif %}>
+                        Shipped
+                    </option>
+
+                    <option value="Delivered"
+                        {% if order.status == "Delivered" %}selected{% endif %}>
+                        Delivered
+                    </option>
+
+                </select>
+
+                <div class="buttons">
+
+                    <button type="submit">
+                        Update Status
+                    </button>
+
+                    <a href="{% url 'order_list' %}" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 ShopEase. All rights reserved.
+    </footer>
+
+</body>
+</html>
+

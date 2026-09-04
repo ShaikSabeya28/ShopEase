@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment | ShopEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f7f8fc;
+            color: #222;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+
+        /* Main */
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+            min-height: calc(100vh - 220px);
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-title h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #777;
+            font-size: 15px;
+        }
+
+        /* Layout */
+
+        .payment-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* Payment Card */
+
+        .payment-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .payment-card h2 {
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+
+        /* Payment Options */
+
+        .payment-option {
+            display: block;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .payment-option:hover {
+            border-color: #4f46e5;
+            background: #fafaff;
+        }
+
+        .payment-option input {
+            margin-right: 10px;
+            accent-color: #4f46e5;
+        }
+
+        .option-title {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .option-description {
+            display: block;
+            margin-left: 24px;
+            margin-top: 6px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        /* Pay Button */
+
+        .pay-btn {
+            width: 100%;
+            border: none;
+            background: #4f46e5;
+            color: white;
+            padding: 14px;
+            border-radius: 9px;
+            margin-top: 15px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .pay-btn:hover {
+            background: #4338ca;
+            transform: translateY(-1px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #4f46e5;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Summary */
+
+        .summary {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary h2 {
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 16px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .summary-total {
+            border-top: 1px solid #eee;
+            padding-top: 18px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .amount {
+            color: #4f46e5;
+        }
+
+        /* Security Note */
+
+        .security-note {
+            margin-top: 22px;
+            padding: 14px;
+            background: #f8f9ff;
+            border-radius: 9px;
+            color: #777;
+            font-size: 12px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 750px) {
+
+            .payment-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .summary {
+                position: static;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a:not(:last-child) {
+                display: none;
+            }
+
+            .payment-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ShopEase
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'customer_product_list' %}">
+                Products
+            </a>
+
+            <a href="{% url 'my_orders' %}">
+                My Orders
+            </a>
+
+            <a href="{% url 'view_cart' %}">
+                🛒 Cart
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main -->
+
+    <main class="container">
+
+        <div class="page-title">
+
+            <h1>
+                Payment
+            </h1>
+
+            <p>
+                Choose your preferred payment method to complete your order.
+            </p>
+
+        </div>
+
+
+        <div class="payment-layout">
+
+            <!-- Payment Options -->
+
+            <div class="payment-card">
+
+                <h2>
+                    Select Payment Method
+                </h2>
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+
+                   <!-- Cash on Delivery -->
+<label class="payment-option">
+
+    <input
+        type="radio"
+        name="payment_method"
+        value="cod"
+        required
+    >
+
+    <span class="option-title">
+        💵 Cash on Delivery
+    </span>
+
+    <span class="option-description">
+        Pay when your order is delivered.
+    </span>
+
+</label>
+
+
+<!-- UPI -->
+<label class="payment-option">
+
+    <input
+        type="radio"
+        name="payment_method"
+        value="upi"
+    >
+
+    <span class="option-title">
+        📱 UPI
+    </span>
+
+    <span class="option-description">
+        Pay using your preferred UPI application.
+    </span>
+
+</label>
+
+
+<!-- PhonePe -->
+<label class="payment-option">
+
+    <input
+        type="radio"
+        name="payment_method"
+        value="phonepe"
+    >
+
+    <span class="option-title">
+        🟣 PhonePe
+    </span>
+
+    <span class="option-description">
+        Pay securely using PhonePe.
+    </span>
+
+</label>
+
+
+<!-- Google Pay -->
+<label class="payment-option">
+
+    <input
+        type="radio"
+        name="payment_method"
+        value="gpay"
+    >
+
+    <span class="option-title">
+        🔵 Google Pay
+    </span>
+
+    <span class="option-description">
+        Pay securely using Google Pay.
+    </span>
+
+</label>
+
+
+<!-- Paytm -->
+<label class="payment-option">
+
+    <input
+        type="radio"
+        name="payment_method"
+        value="paytm"
+    >
+
+    <span class="option-title">
+        🔷 Paytm
+    </span>
+
+    <span class="option-description">
+        Pay securely using Paytm.
+    </span>
+
+</label>
+
+
+                    <button type="submit"
+                            class="pay-btn">
+                        Confirm Payment
+                    </button>
+
+                </form>
+
+
+                <a href="{% url 'my_orders' %}"
+                   class="back-link">
+                    ← Back to My Orders
+                </a>
+
+
+                <div class="security-note">
+                    🔒 Your payment information is handled securely.
+                </div>
+
+            </div>
+
+
+            <!-- Order Summary -->
+
+            <div class="summary">
+
+                <h2>
+                    Order Summary
+                </h2>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Order ID
+                    </span>
+
+                    <span>
+                        #{{ order.id }}
+                    </span>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Order Status
+                    </span>
+
+                    <span>
+                        {{ order.status }}
+                    </span>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Payment
+                    </span>
+
+                    <span>
+                        Pending
+                    </span>
+
+                </div>
+
+
+                <div class="summary-total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <span class="amount">
+                        ₹{{ order.total_amount }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 ShopEase. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
+
