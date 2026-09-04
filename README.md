@@ -1,950 +1,471 @@
-**# ShopEase 🛒**
+# 🛒 ShopEase – E-Commerce Website
 
+A web-based **e-commerce application** developed using **Python, Django, HTML, CSS, and SQLite**. ShopEase provides separate **Customer and Admin modules** for managing products, shopping carts, orders, payments, users, and sales reports.
 
+---
 
-**ShopEase is a web-based e-commerce application developed using \*\*Django\*\*. It provides separate modules for customers and administrators to manage the complete online shopping workflow.**
+## 🌟 Features
 
+### 👤 Customer Module
 
+* 📝 **Customer Registration**
 
-**## 📌 About the Project**
+  * Create a new customer account with name, email, and password.
 
+* 🔐 **Customer Login**
 
+  * Secure session-based customer login.
 
-**ShopEase allows customers to register, log in, browse products, search and filter products by category, view product details, manage their shopping cart, place orders, make payments, and track their orders.**
+* 🛍️ **Product Browsing**
 
+  * View available products with their name, price, description, and category.
 
+* 🔎 **Product Search**
 
-**The application also provides an administrator module for managing product categories, products, customers, orders, and sales reports.**
+  * Search products by product name.
 
+* 📂 **Category Filtering**
 
+  * Filter products based on categories.
 
-**This project was developed to gain practical experience with Django concepts such as \*\*Models, Forms, Views, Templates, CRUD operations, Sessions, Database Operations, Authentication, and Role-Based Access\*\*.**
+* 📋 **Product Details**
 
+  * View detailed information about individual products.
 
+* 🛒 **Shopping Cart**
 
-**---**
+  * Add products to the cart.
+  * Update product quantities.
+  * Remove products from the cart.
 
+* 💳 **Checkout**
 
+  * Enter delivery address and phone number.
+  * Select a payment method.
 
-**## ✨ Features**
+* 💰 **Payment**
 
+  * Supports UPI, PhonePe, Google Pay, Paytm, and Cash on Delivery.
+  * Payment is currently simulated for development purposes.
 
+* 📦 **Order Management**
 
-**### 👤 Customer Module**
+  * Place orders.
+  * View previous orders.
+  * Track order status.
 
+* 🚪 **Customer Logout**
 
+  * Securely end the customer session.
 
-**\* Customer Registration**
+---
 
-**\* Customer Login**
+### 👨‍💼 Admin Module
 
-**\* Session-based authentication**
+* 🔐 **Admin Login**
 
-**\* Product browsing**
+  * Separate login system for administrators.
 
-**\* Product search**
+* 📊 **Admin Dashboard**
 
-**\* Product category filtering**
+  * Central dashboard for managing the e-commerce application.
 
-**\* Product details**
+* 📂 **Category Management**
 
-**\* Add products to cart**
+  * Add categories.
+  * View categories.
+  * Update categories.
+  * Delete categories.
 
-**\* Update cart quantity**
+* 📦 **Product Management**
 
-**\* Remove products from cart**
+  * Add products.
+  * View products.
+  * Search products.
+  * Filter products by category.
+  * Update products.
+  * Delete products.
 
-**\* Checkout**
+* 👥 **Customer Management**
 
-**\* Address and phone number collection**
+  * View registered customers.
+  * Block customers.
+  * Unblock customers.
 
-**\* Multiple payment method selection**
+* 🛒 **Order Management**
 
-**\* Cash on Delivery option**
+  * View customer orders.
+  * Update order status.
+  * Manage Pending, Shipped, Delivered, and Cancelled orders.
 
-**\* Payment status simulation**
+* 📈 **Sales Reports**
+
+  * View total sales.
+  * View total orders.
+  * View top-selling products.
+
+* 🚪 **Admin Logout**
+
+  * Securely end the administrator session.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology       | Role                         |
+| ---------------- | ---------------------------- |
+| **Python**       | Backend Programming          |
+| **Django**       | Web Framework                |
+| **HTML5**        | Frontend Structure           |
+| **CSS3**         | Styling and Design           |
+| **SQLite**       | Database                     |
+| **Django Forms** | Form Handling and Validation |
+| **Git**          | Version Control              |
+| **GitHub**       | Source Code Management       |
+| **VS Code**      | Development Environment      |
+
+---
+
+## 📂 Project Structure
+
+```text
+project1/
+│
+├── manage.py
+├── README.md
+├── .gitignore
+│
+├── myapp1/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── views.py
+│   │
+│   └── migrations/
+│       ├── __init__.py
+│       ├── 0001_initial.py
+│       ├── 0002_...
+│       ├── 0003_...
+│       └── 0004_...
+│
+└── project1/
+    ├── __init__.py
+    ├── asgi.py
+    ├── settings.py
+    ├── urls.py
+    ├── wsgi.py
+    │
+    └── templates/
+        ├── add_category.html
+        ├── add_product.html
+        ├── admin_dashboard.html
+        ├── admin_login.html
+        ├── admin_product_list.html
+        ├── cart.html
+        ├── category_list.html
+        ├── checkout.html
+        ├── home.html
+        ├── login.html
+        ├── my_orders.html
+        ├── order_list.html
+        ├── order_success.html
+        ├── payment.html
+        ├── payment_success.html
+        ├── product_detail.html
+        ├── product_list.html
+        ├── registration.html
+        ├── report.html
+        ├── track_order.html
+        ├── update_cart_item.html
+        ├── update_category.html
+        ├── update_order_status.html
+        ├── update_product.html
+        └── user_list.html
+```
+
+---
+
+## 🗄️ Main Models
+
+The ShopEase application contains the following Django models:
+
+### 👤 User
+
+Stores customer and administrator information.
+
+* Name
+* Email
+* Password
+* Role
+* Block Status
+
+### 📂 Category
+
+Stores product categories.
+
+### 📦 Product
+
+Stores product information.
+
+* Product Name
+* Price
+* Description
+* Category
+
+### 🛒 Cart
+
+Stores the shopping cart associated with a customer.
+
+### 🛍️ CartItem
+
+Stores products and their quantities inside the customer's cart.
+
+### 📦 Order
+
+Stores customer order information.
+
+* Customer
+* Total Amount
+* Order Status
+* Address
+* Phone Number
+* Payment Method
+
+### 📋 OrderItem
+
+Stores products and quantities belonging to an order.
+
+### 💳 Payment
+
+Stores payment information.
+
+* Order
+* Amount
+* Payment Method
+* Payment Status
+
+---
+
+## 🏗️ Application Workflow
+
+### 👤 Customer Workflow
+
+```text
+Registration
+      ↓
+Login
+      ↓
+Product List
+      ↓
+Search / Category Filter
+      ↓
+Product Details
+      ↓
+Add to Cart
+      ↓
+View Cart
+      ↓
+Update / Remove Items
+      ↓
+Checkout
+      ↓
+Payment
+      ↓
+Order Placed
+      ↓
+My Orders
+      ↓
+Track Order
+```
+
+### 👨‍💼 Admin Workflow
 
-**\* Order placement**
+```text
+Admin Login
+      ↓
+Admin Dashboard
+      ↓
+Categories
+      ↓
+Products
+      ↓
+Users
+      ↓
+Orders
+      ↓
+Reports
+```
 
-**\* View order history**
+---
 
-**\* Track order status**
+## 💳 Payment System
 
-**\* Customer logout**
+The current version includes a **payment simulation** for demonstration purposes.
 
+### Supported Payment Methods
 
+* UPI
+* PhonePe
+* Google Pay
+* Paytm
+* Cash on Delivery
 
-**### 🔐 Admin Module**
+For online payment methods, the simulated payment is marked as **Completed**.
 
+For Cash on Delivery, the payment remains **Pending**.
+
+> **Note:** Real Razorpay or Stripe integration has not yet been implemented.
 
+---
 
-**\* Separate Admin Login**
+## 🔐 Authentication & Access Control
 
-**\* Session-based admin authentication**
+ShopEase uses **session-based authentication**.
 
-**\* Admin Dashboard**
+### Customer
 
-**\* Category Management**
+Customers must log in before accessing protected customer functionality.
 
+### Admin
 
+Administrators have a separate admin login and admin session.
+
+Admin pages are protected so that only authenticated administrators can access administrative functionality.
+
+The application supports two roles:
+
+```text
+customer
+admin
+```
+
+Administrators can also block or unblock customer accounts.
+
+---
 
-&#x20; **\* Add category**
+## 🚀 Getting Started
 
-&#x20; **\* View categories**
+### 1. Clone the Repository
 
-&#x20; **\* Update category**
+```bash
+git clone https://github.com/ShaikSabeya28/ShopEase.git
+cd ShopEase
+```
 
-&#x20; **\* Delete category**
+### 2. Create a Virtual Environment
 
-**\* Product Management**
+```bash
+python -m venv venv
+```
 
+### 3. Activate the Virtual Environment
 
+For Windows:
 
-&#x20; **\* Add product**
+```bash
+venv\Scripts\activate
+```
 
-&#x20; **\* View products**
+### 4. Install Django
 
-&#x20; **\* Search products**
+```bash
+pip install django
+```
 
-&#x20; **\* Filter products by category**
+### 5. Run Migrations
 
-&#x20; **\* Update product**
+```bash
+python manage.py migrate
+```
 
-&#x20; **\* Delete product**
+### 6. Start the Development Server
 
-**\* Customer Management**
+```bash
+python manage.py runserver
+```
 
+### 7. Open the Application
 
+Open the following URL in your browser:
 
-&#x20; **\* View customers**
+```text
+http://127.0.0.1:8000/
+```
 
-&#x20; **\* Block customers**
+---
 
-&#x20; **\* Unblock customers**
+## 🔮 Future Enhancements
 
-**\* Order Management**
+The following features can be added in future versions:
 
+* ⚛️ React.js frontend
+* ⚡ FastAPI integration
+* 🔗 REST APIs
+* 🔐 JWT Authentication
+* 🐘 PostgreSQL database
+* 💳 Razorpay payment integration
+* 💳 Stripe payment integration
+* 🖼️ Product image upload
+* ⭐ Product ratings and reviews
+* ❤️ Wishlist
+* 📦 Product stock management
+* 📊 Advanced sales analytics
+* 📧 Email notifications
+* 🔑 Password reset functionality
+* 📱 Improved responsive design
 
+---
 
-&#x20; **\* View orders**
+## 📸 Screenshots
 
-&#x20; **\* Update order status**
+Screenshots of the following pages can be added here:
 
-&#x20; **\* Pending**
+* 🏠 Customer Home Page
+* 🔐 Customer Login
+* 📝 Registration Page
+* 🛍️ Product List
+* 📋 Product Details
+* 🛒 Shopping Cart
+* 💳 Checkout
+* 💰 Payment Page
+* 📦 My Orders
+* 📊 Admin Dashboard
+* 📂 Category Management
+* 📦 Product Management
+* 👥 User Management
+* 🛒 Order Management
+* 📈 Reports
 
-&#x20; **\* Shipped**
+---
 
-&#x20; **\* Delivered**
+## 📄 License
 
-&#x20; **\* Cancelled**
+This project is developed for **educational and portfolio purposes**.
 
-**\* Sales Reports**
+---
 
+## 🙌 Acknowledgements
 
+* Python
+* Django Documentation
+* SQLite
+* HTML & CSS
+* Git & GitHub
+* OpenAI ChatGPT
 
-&#x20; **\* Total sales**
+---
 
-&#x20; **\* Total orders**
+## 👩‍💻 Developer
 
-&#x20; **\* Top-selling products**
+**Shaik Sabeya**
 
-**\* Admin Logout**
+B.Tech – Information Technology
 
-**\* Protected admin pages using sessions**
+GitHub: [ShaikSabeya28](https://github.com/ShaikSabeya28)
 
+---
 
-
-**---**
-
-
-
-**## 🛠️ Technologies Used**
-
-
-
-**### Backend**
-
-
-
-**\* Python**
-
-**\* Django**
-
-
-
-**### Frontend**
-
-
-
-**\* HTML5**
-
-**\* CSS3**
-
-**\* Django Templates**
-
-
-
-**### Database**
-
-
-
-**\* SQLite**
-
-
-
-**### Development Tools**
-
-
-
-**\* Visual Studio Code**
-
-**\* Git**
-
-**\* GitHub**
-
-
-
-**---**
-
-
-
-**## 🏗️ Project Architecture**
-
-
-
-**```text**
-
-&#x20;                   **ShopEase**
-
-&#x20;                      **|**
-
-&#x20;            **+---------+---------+**
-
-&#x20;            **|                   |**
-
-&#x20;       **Customer Module     Admin Module**
-
-&#x20;            **|                   |**
-
-&#x20;    **+-------+-------+     +-----+------+**
-
-&#x20;    **|       |       |     |            |**
-
-&#x20;  **Login   Products  Cart  Categories Products**
-
-&#x20;    **|       |       |     |            |**
-
-&#x20;  **Orders  Search   Checkout Users     Orders**
-
-&#x20;    **|       |       |     |            |**
-
-&#x20;  **Payment Filter   Payment Reports    Status**
-
-&#x20;    **|**
-
-&#x20; **Tracking**
-
-&#x20;                      **|**
-
-&#x20;                   **Django**
-
-&#x20;                      **|**
-
-&#x20;                 **SQLite Database**
-
-**```**
-
-
-
-**---**
-
-
-
-**## 📂 Project Structure**
-
-
-
-**```text**
-
-**project1/**
-
-**│**
-
-**├── manage.py**
-
-**├── README.md**
-
-**├── .gitignore**
-
-**│**
-
-**├── myapp1/**
-
-**│   ├── \_\_init\_\_.py**
-
-**│   ├── admin.py**
-
-**│   ├── apps.py**
-
-**│   ├── forms.py**
-
-**│   ├── models.py**
-
-**│   ├── tests.py**
-
-**│   ├── views.py**
-
-**│   │**
-
-**│   └── migrations/**
-
-**│       ├── \_\_init\_\_.py**
-
-**│       ├── 0001\_initial.py**
-
-**│       ├── 0002\_...**
-
-**│       ├── 0003\_...**
-
-**│       └── 0004\_...**
-
-**│**
-
-**└── project1/**
-
-&#x20;   **├── \_\_init\_\_.py**
-
-&#x20;   **├── asgi.py**
-
-&#x20;   **├── settings.py**
-
-&#x20;   **├── urls.py**
-
-&#x20;   **├── wsgi.py**
-
-&#x20;   **│**
-
-&#x20;   **└── templates/**
-
-&#x20;       **├── add\_category.html**
-
-&#x20;       **├── add\_product.html**
-
-&#x20;       **├── admin\_dashboard.html**
-
-&#x20;       **├── admin\_login.html**
-
-&#x20;       **├── admin\_product\_list.html**
-
-&#x20;       **├── cart.html**
-
-&#x20;       **├── category\_list.html**
-
-&#x20;       **├── checkout.html**
-
-&#x20;       **├── home.html**
-
-&#x20;       **├── login.html**
-
-&#x20;       **├── my\_orders.html**
-
-&#x20;       **├── order\_list.html**
-
-&#x20;       **├── order\_success.html**
-
-&#x20;       **├── payment.html**
-
-&#x20;       **├── payment\_success.html**
-
-&#x20;       **├── product\_detail.html**
-
-&#x20;       **├── product\_list.html**
-
-&#x20;       **├── registration.html**
-
-&#x20;       **├── report.html**
-
-&#x20;       **├── track\_order.html**
-
-&#x20;       **├── update\_cart\_item.html**
-
-&#x20;       **├── update\_category.html**
-
-&#x20;       **├── update\_order\_status.html**
-
-&#x20;       **├── update\_product.html**
-
-&#x20;       **└── user\_list.html**
-
-**```**
-
-
-
-**---**
-
-
-
-**## 🗄️ Database Models**
-
-
-
-**The project currently contains the following Django models:**
-
-
-
-**### User**
-
-
-
-**Stores customer and administrator information.**
-
-
-
-**\* Name**
-
-**\* Email**
-
-**\* Password**
-
-**\* Role**
-
-**\* Block status**
-
-
-
-**### Category**
-
-
-
-**Stores product categories.**
-
-
-
-**### Product**
-
-
-
-**Stores product information such as:**
-
-
-
-**\* Name**
-
-**\* Price**
-
-**\* Description**
-
-**\* Category**
-
-
-
-**### Cart**
-
-
-
-**Stores the cart associated with a customer.**
-
-
-
-**### CartItem**
-
-
-
-**Stores products and quantities inside a customer's cart.**
-
-
-
-**### Order**
-
-
-
-**Stores:**
-
-
-
-**\* Customer**
-
-**\* Total amount**
-
-**\* Order status**
-
-**\* Address**
-
-**\* Phone number**
-
-**\* Payment method**
-
-
-
-**### OrderItem**
-
-
-
-**Stores products and quantities belonging to an order.**
-
-
-
-**### Payment**
-
-
-
-**Stores:**
-
-
-
-**\* Order**
-
-**\* Amount**
-
-**\* Payment method**
-
-**\* Payment status**
-
-
-
-**---**
-
-
-
-**## 🔄 Customer Workflow**
-
-
-
-**```text**
-
-**Registration**
-
-&#x20;    **↓**
-
-**Login**
-
-&#x20;    **↓**
-
-**Product List**
-
-&#x20;    **↓**
-
-**Search / Category Filter**
-
-&#x20;    **↓**
-
-**Product Details**
-
-&#x20;    **↓**
-
-**Add to Cart**
-
-&#x20;    **↓**
-
-**View Cart**
-
-&#x20;    **↓**
-
-**Update / Remove Cart Items**
-
-&#x20;    **↓**
-
-**Checkout**
-
-&#x20;    **↓**
-
-**Select Payment Method**
-
-&#x20;    **↓**
-
-**Payment**
-
-&#x20;    **↓**
-
-**Order Placed**
-
-&#x20;    **↓**
-
-**My Orders**
-
-&#x20;    **↓**
-
-**Track Order**
-
-**```**
-
-
-
-**---**
-
-
-
-**## 🔄 Admin Workflow**
-
-
-
-**```text**
-
-**Admin Login**
-
-&#x20;    **↓**
-
-**Admin Dashboard**
-
-&#x20;    **↓**
-
-**+-----------------------------+**
-
-**|                             |**
-
-**Categories   Products   Users**
-
-**|             |          |**
-
-**CRUD          CRUD       Block/Unblock**
-
-**|**
-
-**+-----------------------------+**
-
-&#x20;            **↓**
-
-&#x20;          **Orders**
-
-&#x20;            **↓**
-
-&#x20;     **Update Order Status**
-
-&#x20;            **↓**
-
-&#x20;          **Reports**
-
-**```**
-
-
-
-**---**
-
-
-
-**## 💳 Payment**
-
-
-
-**The current version contains a \*\*payment simulation\*\* for development and demonstration purposes.**
-
-
-
-**Supported payment methods include:**
-
-
-
-**\* UPI**
-
-**\* PhonePe**
-
-**\* Google Pay**
-
-**\* Paytm**
-
-**\* Cash on Delivery**
-
-
-
-**For online payment methods, the current implementation marks the simulated payment as completed.**
-
-
-
-**For Cash on Delivery, the payment remains pending.**
-
-
-
-**> \*\*Note:\*\* A real Razorpay or Stripe payment gateway has not been integrated in the current version.**
-
-
-
-**---**
-
-
-
-**## 🔒 Security and Access Control**
-
-
-
-**The application uses session-based authentication to protect customer and administrator pages.**
-
-
-
-**### Customer**
-
-
-
-**Customers must log in before accessing protected customer functionality.**
-
-
-
-**### Admin**
-
-
-
-**Administrators have a separate login and admin session.**
-
-
-
-**Admin pages verify the logged-in administrator before allowing access to administrative operations.**
-
-
-
-**Customers and administrators have separate roles:**
-
-
-
-**```text**
-
-**customer**
-
-**admin**
-
-**```**
-
-
-
-**Customers can also be blocked or unblocked by administrators.**
-
-
-
-**---**
-
-
-
-**## 🚀 How to Run the Project**
-
-
-
-**### 1. Clone the Repository**
-
-
-
-**```bash**
-
-**git clone https://github.com/ShaikSabeya28/ShopEase.git**
-
-**```**
-
-
-
-**### 2. Open the Project**
-
-
-
-**```bash**
-
-**cd ShopEase**
-
-**```**
-
-
-
-**### 3. Create a Virtual Environment**
-
-
-
-**```bash**
-
-**python -m venv venv**
-
-**```**
-
-
-
-**### 4. Activate the Virtual Environment**
-
-
-
-**For Windows:**
-
-
-
-**```bash**
-
-**venv\\Scripts\\activate**
-
-**```**
-
-
-
-**### 5. Install Django**
-
-
-
-**```bash**
-
-**pip install django**
-
-**```**
-
-
-
-**### 6. Apply Migrations**
-
-
-
-**```bash**
-
-**python manage.py migrate**
-
-**```**
-
-
-
-**### 7. Start the Development Server**
-
-
-
-**```bash**
-
-**python manage.py runserver**
-
-**```**
-
-
-
-**### 8. Open the Application**
-
-
-
-**Open the URL shown in the terminal, usually:**
-
-
-
-**```text**
-
-**http://127.0.0.1:8000/**
-
-**```**
-
-
-
-**---**
-
-
-
-**## 🧪 Current Project Status**
-
-
-
-**| Module                | Status      |**
-
-**| --------------------- | ----------- |**
-
-**| Customer Registration | ✅ Completed |**
-
-**| Customer Login        | ✅ Completed |**
-
-**| Product Browsing      | ✅ Completed |**
-
-**| Product Search        | ✅ Completed |**
-
-**| Category Filtering    | ✅ Completed |**
-
-**| Product Details       | ✅ Completed |**
-
-**| Shopping Cart         | ✅ Completed |**
-
-**| Checkout              | ✅ Completed |**
-
-**| Payment Simulation    | ✅ Completed |**
-
-**| Orders                | ✅ Completed |**
-
-**| Order Tracking        | ✅ Completed |**
-
-**| Admin Login           | ✅ Completed |**
-
-**| Admin Dashboard       | ✅ Completed |**
-
-**| Category Management   | ✅ Completed |**
-
-**| Product Management    | ✅ Completed |**
-
-**| User Management       | ✅ Completed |**
-
-**| Order Management      | ✅ Completed |**
-
-**| Reports               | ✅ Completed |**
-
-**| Session Protection    | ✅ Completed |**
-
-
-
-**---**
-
-
-
-**## 🔮 Future Enhancements**
-
-
-
-**The following features can be added in future versions:**
-
-
-
-**\* React.js frontend**
-
-**\* FastAPI-based APIs**
-
-**\* REST API integration**
-
-**\* JWT authentication**
-
-**\* PostgreSQL database**
-
-**\* Real Razorpay or Stripe payment integration**
-
-**\* Product images**
-
-**\* Product ratings and reviews**
-
-**\* Wishlist**
-
-**\* Product stock management**
-
-**\* Advanced sales analytics**
-
-**\* Email notifications**
-
-**\* Order cancellation**
-
-**\* Password reset**
-
-**\* Improved security and password hashing**
-
-
-
-**---**
-
-
-
-**## 👩‍💻 Developer**
-
-
-
-**\*\*Shaik Sabeya\*\***
-
-
-
-**B.Tech – Information Technology**
-
-
-
-**GitHub: \[ShaikSabeya28](https://github.com/ShaikSabeya28)**
-
-
-
-**---**
-
-
-
-**## 📄 License**
-
-
-
-**This project was developed for educational and portfolio purposes.**
-
-
-
+⭐ If you find this project useful, consider giving the repository a star!
