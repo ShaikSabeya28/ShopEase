@@ -187,7 +187,15 @@ def Add_To_Cart(request, product_id):
 #view cart
 def View_Cart(request):
     user_id = request.session.get('user_id')
-    user = User.objects.get(id=user_id)
+
+    if not user_id:
+        return redirect('login')
+
+    user = User.objects.filter(id=user_id).first()
+
+    if user is None:
+        request.session.flush()
+        return redirect('login')
 
     cart, created = Cart.objects.get_or_create(user=user)
 
