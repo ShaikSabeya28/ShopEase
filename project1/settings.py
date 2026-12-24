@@ -45,7 +45,7 @@ if _debug_env is not None:
 else:
     DEBUG = 'RENDER_EXTERNAL_HOSTNAME' not in os.environ
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com', '.pythonanywhere.com']
 _extra_hosts = os.environ.get('ALLOWED_HOSTS') or os.environ.get('DJANGO_ALLOWED_HOSTS')
 if _extra_hosts:
     ALLOWED_HOSTS += [host.strip() for host in _extra_hosts.split(',') if host.strip()]
@@ -53,7 +53,7 @@ _render_hostname = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 if _render_hostname and _render_hostname not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(_render_hostname)
 
-CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com']
+CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com', 'https://*.pythonanywhere.com']
 if _render_hostname:
     CSRF_TRUSTED_ORIGINS.append(f'https://{_render_hostname}')
 
