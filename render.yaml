@@ -1,0 +1,22 @@
+# Render Blueprint for the ShopEase free-tier demo.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: shopease
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    # Render's free filesystem is ephemeral, so migrate + seed must run at
+    # startup (not only at build time) or the demo would start empty after
+    # every restart. One worker keeps SQLite writes simple on the free tier.
+    startCommand: "python manage.py migrate --noinput && python manage.py seed_demo && gunicorn project1.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120"
+    healthCheckPath: /login/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
+      - key: WEB_CONCURRENCY
+        value: "1"
